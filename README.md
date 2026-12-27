@@ -2,6 +2,8 @@
 
 An animated fastfetch with a live hardware dashboard in the terminal: a spinning logo, CPU, GPU, memory, temperatures, fans, battery, storage, network and top processes.
 
+![livefetch running in kitty](screenshot.png)
+
 ## Requirements
 
 - Linux
