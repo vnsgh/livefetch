@@ -402,15 +402,19 @@ def frame(s, rows, t):
         text = [fit(a, cw) + b for a, b in zip(text[:half], right)]
     text = head + text + [""] + PALETTE
     art = logo(t)
-    top_h = max(8, min(h - 22, max(len(art) + 2, len(text) + 4, round(h * 0.48))))
+    top_h = max(8, min(h - 22, max(len(art) + 4, len(text) + 4, round(h * 0.48))))
     plain = max(len(ANSI.sub("", x).rstrip()) for x in text)
-    pad = " " * max(0, (w - LW - 6 - plain) // 2)
-    up, down = max(0, (top_h - len(art)) // 2), max(0, (top_h - len(text)) // 2)
+    inner, body = w - 4, top_h - 2  # room inside the border
+    pad = " " * max(0, (inner - LW - 6 - plain) // 2)
+    up, down = max(0, (body - len(art)) // 2), max(0, (body - len(text)) // 2)
     top = []
-    for y in range(top_h):
+    for y in range(body):
         left = art[y - up] if 0 <= y - up < len(art) else " " * LW
         right = text[y - down] if 0 <= y - down < len(text) else ""
-        top.append(fit(pad + left + " " * 6 + right, w))
+        top.append(pad + left + " " * 6 + right)
+    global accent
+    accent = hx(*ACCENTS["CPU"])
+    top = box("fastfetch", top, w, top_h)
     if cache.get("size") != (w, h) or abs(t - cache["t"]) >= 0.12:
         rest = h - top_h
         a, b = panels(s)
