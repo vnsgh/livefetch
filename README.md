@@ -26,10 +26,5 @@ install -Dm755 livefetch.py ~/.local/bin/livefetch
 
 Press `q` to quit.
 
-## Limitations
-
-- The animated logo is always the Arch logo.
-- Developed for one Arch laptop with Intel and NVIDIA graphics. Other distros and hardware are untested.
-- Fan speed and some sensors appear only if the kernel reports them.
 
 Errors are logged to `~/.cache/livefetch.log`.
